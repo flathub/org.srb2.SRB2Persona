@@ -13,6 +13,7 @@ finish-args:
   - --persist=.srb2
 modules:
   - shared-modules/glu/glu-9.json
+  - shared-modules/SDL2/SDL2_mixer.json
 
   - name: game-music-emu
     buildsystem: cmake-ninja
@@ -69,7 +70,7 @@ modules:
             ARCH_MAKE_ARGS: LINUX64=1 X86_64=1
             CFLAGS: -std=gnu11
     build-commands:
-      - make -C src -j $FLATPAK_BUILDER_N_JOBS NOUPX=1 SDL=1 $ARCH_MAKE_ARGS
+      - make -C src -j $FLATPAK_BUILDER_N_JOBS NOUPX=1 SDL=1 CFLAGS="-I/app/include/SDL2" $ARCH_MAKE_ARGS
       - install -D -m 755 -t $FLATPAK_DEST/bin bin/lsdl2srb2
       - install -D -m 644 srb2.png $FLATPAK_DEST/share/icons/hicolor/256x256/apps/$FLATPAK_ID.png
       - install -D -m 755 srb2persona.sh $FLATPAK_DEST/bin/srb2persona

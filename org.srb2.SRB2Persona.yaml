@@ -9,7 +9,9 @@ finish-args:
   - --socket=fallback-x11
   - --socket=pulseaudio
   - --socket=wayland
-  - --device=all
+  - --device=dri
+  - --device=input
+  - --device-if=all:!has-input-device
   - --persist=.srb2
 modules:
   - shared-modules/glu/glu-9.json
